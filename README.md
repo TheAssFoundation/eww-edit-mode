@@ -7,7 +7,7 @@ them to the screen's edges, its middle and each other, change their settings, ad
 ![The widgets](docs/widgets.jpg)
 
 Clock, analog clock, calendar with reminders, weather, sun and moon, quick controls with the tray, music player, wallpaper videos, system
-monitor, network speed, drives, shortcuts, recent games, timer, note, pictures, and Crates (programs in a box, with
+monitor, network speed, drives, recent games, timer, note, pictures, and Crates (programs in a box, with
 [crate](https://github.com/TheAssFoundation/Mesmerize/tree/main/packaging/mesmerize-crate)).
 
 ## Try it
@@ -44,7 +44,7 @@ A widget of your own can be edited the same way: see "A new widget" in [frontend
 
 The engine is **[eww, ElKowar's wacky widgets](https://github.com/elkowar/eww)**, by [ElKowar](https://github.com/elkowar) and the more
 than 80 people who wrote it with them. These widgets would not exist without their work. Their commits are part of this repository's
-history (`git log --all -- crates`), and their licence is kept with their code. This is a project of its own: please bring problems with it
+history (`git log d87c2fd`), and their licence is kept with their code. This is a project of its own: please bring problems with it
 here, not to the eww team.
 
 Changed in `engine/`: buttons and sliders have a name for screen readers; the values of `{}` also reach a command as `$1`, `$2`, ..., so a
