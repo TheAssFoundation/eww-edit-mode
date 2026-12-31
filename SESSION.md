@@ -12,3 +12,9 @@
 - Tests: 110 unit tests pass (`frontend/`); mesmer-login 11 tests pass; nested compositor clock run (`Mesmerize/dist-local/clock36/run.sh`) at 1280x720 at 100 % and 200 %; nested desktop edit mode (`tests/desktop/run.sh glass`, 7 of 7 checks): pictures in `dist-local/glass36/`.
 - Not done: installed on the owner's desktop; not pushed (not yet seen on the owner's desktop); 1080p and 4K not testable on this rig (BACKLOG GCLK-1d); old desktop tests still expect the eww clock (GCLK-1e).
 - Next: owner looks at the glass clock in edit mode on the real desktop; then install (desktop-local + pkexec) and push both repos.
+
+## 2026-12-31 16:46 EST · The glass clock follows a drag at once (GCLK-1, round 4)
+- Owner: the clock updated slowly and jumped on the drop instead of following the pointer. Now edit mode sends the dragged box to the clock over a socket (`mesmerize-widgets/mesmerize-clock.sock` in the runtime folder), and the clock draws it at once. Every change (drop, Escape, Done, a setting) sends `reload`, so the clock reads the layout file again. Commit bcbdca5 (widgets), 8e2f747f1 in Mesmerize (pushed as 56685bc80, cherry-picked onto origin/main; local main keeps the original commit, so it has the same change twice until merged).
+- Tests: 110 frontend unit tests pass; mesmer-login 11 tests pass; nested `tests/desktop/run.sh glass` 7 of 7. A slow drag shows the clock with the same offset from the pointer half way (`dist-local/glass37/glass-dragging.png`). Not yet seen on the owner's desktop; the feel of the drag is judged by the owner, not measured.
+- Not done: installed (the desktop 1.67 still runs the old clock). An install would also take the owner's 5 unpushed local Mesmerize commits (3293b17c3, 1ff66b6d4 among them), so it waits for the owner's word.
+- Next: owner checks the drag on the desktop; then install (desktop-local + pkexec) after deciding about the owner's unpushed commits.

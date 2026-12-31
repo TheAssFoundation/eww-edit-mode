@@ -21,3 +21,6 @@ Where the code lives:
 - Desktop clock program: Mesmerize repo, `mesmer-login/src/clock.rs` (layout reading, placement, date and city lines), `digits.rs` (layout of the lines, fitting), `root.rs` and `greeter.rs` (login copy). Committed locally, not pushed.
 - This repo: catalog (`glass`), `desk.py` (no eww window for the glass clock), `edit.py` (no eww move for it), `feeds.py` (analog only), `tests/desktop/glass.py`.
 - Place file: `~/.config/mesmerize/widgets.json` (written here, read by the clock program).
+
+## GCLK-1 round 4 (2026-12-31 16:46 EST): the drag follows the pointer
+- 1h (Implemented but Unverified, the owner has not yet seen it on the desktop): edit mode sends the dragged box to the glass clock over a socket; the clock draws it at once and reloads the layout file after each change. Evidence: unit tests 110 pass; nested glass.py 7 of 7; picture half way through a slow drag in dist-local/glass37/. Installed desktop still shows the old clock until the owner's word on the install (see SESSION.md).
