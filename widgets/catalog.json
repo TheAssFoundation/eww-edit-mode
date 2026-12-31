@@ -5,13 +5,14 @@
       "title": "Clock",
       "about": "Time and date, here or in another city",
       "icon": "preferences-system-time-symbolic",
+      "glass": true,
       "size": [
-        300,
-        140
+        440,
+        150
       ],
       "min": [
-        240,
-        124
+        260,
+        100
       ],
       "settings": [
         {
@@ -40,13 +41,19 @@
           "key": "date",
           "title": "Date",
           "type": "switch",
-          "default": true
+          "default": false
         },
         {
           "key": "zone",
           "title": "Time in",
           "type": "zone",
           "default": ""
+        },
+        {
+          "key": "city",
+          "title": "City name",
+          "type": "switch",
+          "default": false
         }
       ]
     },

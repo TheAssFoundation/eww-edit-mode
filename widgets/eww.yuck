@@ -37,14 +37,7 @@
   (box :class "meter ${class ?: ''}" :valign "center" :space-evenly false
     (progress :hexpand true :orientation "h" :value {part ?: 0})))
 
-(defwindow clock [id] :monitor 0 :stacking "bottom" :exclusive false :focusable false
-  :geometry (geometry :x "40px" :y "40px" :width "300px" :height "140px" :anchor "top right")
-  (card :id id :kind "clock"
-    (box :space-evenly false :halign "center" :class "clock-row"
-      (label :class {set[id]?.seconds ?: false ? "clock-time long" : "clock-time"} :text {clock[id]?.time ?: ""})
-      (label :class "clock-half" :valign "end" :visible {(clock[id]?.half ?: "") != ""} :text {clock[id]?.half ?: ""}))
-    (label :class "clock-date" :limit-width 40 :visible {set[id]?.date ?: true} :text {clock[id]?.date ?: ""})
-    (label :class "quiet" :limit-width 26 :visible {(clock[id]?.city ?: "") != ""} :text {clock[id]?.city ?: ""})))
+; The clock is no longer an eww window: the glass clock (mesmer-login clock) draws it from the layout file (catalog: glass).
 
 ; eww turns a thing around its corner; the shift (from the feed) makes that its middle
 (defwidget hand [at x y class]

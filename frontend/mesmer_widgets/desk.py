@@ -241,7 +241,7 @@ def apply(eww, place, layout, state, names, force=False):
         applied = _remembered(state)
         large = dict(enumerate(sizes()))
         wanted = [spec(widget, layout.kind(widget), seats[widget.id], large.get(seats[widget.id]))
-                  for widget in known if widget.id in seats]
+                  for widget in known if widget.id in seats and not layout.kind(widget).glass]
         for step, what in plan(wanted, eww.active(), applied, force):
             if step == 'close':
                 eww.run('close', what)

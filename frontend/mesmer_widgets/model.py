@@ -44,6 +44,7 @@ class Kind:
     each: tuple = ()            # (a setting that is a list, width per entry, entries when it is empty): that much more
     settings: tuple = ()        # what can be set: tables with "key", "title", "type", "default" (see catalog.json)
     fixed: bool = False         # drawn at its catalog size and the system's text size, whatever size the layout has stored
+    glass: bool = False         # not an eww window: the glass clock (mesmer-login clock) draws it from the layout file
 
     def defaults(self):
         return {one['key']: one['default'] for one in self.settings}
@@ -141,7 +142,8 @@ class Catalog:
             kinds[name] = Kind(name, str(entry.get('title', name)), str(entry.get('about', '')),
                                tuple(map(max, entry['size'], readable)), readable, resize, entry.get('many', True) is not False,
                                str(entry.get('icon', Kind.icon)), tuple(least), text, tuple(each),
-                               cls._settings(entry.get('settings', []), name, wrong), fixed=bool(entry.get('fixed', False)))
+                               cls._settings(entry.get('settings', []), name, wrong), fixed=bool(entry.get('fixed', False)),
+                               glass=bool(entry.get('glass', False)))
         start = data.get('start', [])
         if not isinstance(start, list):
             raise wrong('"start" must be a list')

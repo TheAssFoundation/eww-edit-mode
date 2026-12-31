@@ -331,6 +331,8 @@ class Shipped(unittest.TestCase):
     def test_every_kind_has_a_window_and_every_setting_a_type_edit_mode_knows(self):
         shipped, windows = Catalog.load(os.path.join(self.FOLDER, 'catalog.json')), read(os.path.join(self.FOLDER, 'eww.yuck'))
         for kind in shipped.kinds.values():
+            if kind.glass:          # drawn by mesmer-login clock, not an eww window
+                continue
             self.assertIn(f'(defwindow {kind.name} [id]', windows)
             for one in kind.settings:
                 self.assertIn(one['type'], ('switch', 'choice', 'text', 'place', 'zone', 'folder', 'apps', 'outputs'), kind.name)

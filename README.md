@@ -6,7 +6,7 @@ them to the screen's edges, its middle and each other, change their settings, ad
 ![Edit mode](docs/widgets-edit.gif)
 ![The widgets](docs/widgets.jpg)
 
-Clock, analog clock, calendar with reminders, weather, sun and moon, quick controls with the tray, music player, wallpaper videos, system
+Clock (the glass clock of the desktop: moved, resized and set in edit mode), analog clock, calendar with reminders, weather, sun and moon, quick controls with the tray, music player, wallpaper videos, system
 monitor, network speed, drives, recent games, timer, note, pictures, and Crates (programs in a box, with
 [crate](https://github.com/TheAssFoundation/Mesmerize/tree/main/packaging/mesmerize-crate)).
 

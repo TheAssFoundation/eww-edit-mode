@@ -1017,7 +1017,8 @@ class Editor:
         was = held.screen
         held.screen = target.number
         held.box, held.guides = held.drag.to(x, y, target.area(), self.kind(held.name), others)
-        self.session.place.box(self.spec_of(held, target))
+        if not self.layout.kind(self.layout.get(held.name)).glass:      # the glass clock is drawn from the layout file, on drop
+            self.session.place.box(self.spec_of(held, target))
         for one in self.screens:
             if one.number in (was, held.screen):
                 one.canvas.queue_draw()
@@ -1042,7 +1043,8 @@ class Editor:
         held, self.held = self.held, None
         self.layout.go_back(self.kept)
         self.kept = None
-        self.session.place.box(desk.spec(self.layout.get(held.name), self.kind(held.name), held.first))
+        if not self.layout.kind(self.layout.get(held.name)).glass:
+            self.session.place.box(desk.spec(self.layout.get(held.name), self.kind(held.name), held.first))
         for screen in self.screens:
             screen.point('default')
             screen.canvas.queue_draw()

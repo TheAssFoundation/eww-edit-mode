@@ -235,7 +235,7 @@ def turned(part):
 
 
 class Clock(Feed):
-    name, kinds, every = 'clock', ('clock', 'analog'), 1
+    name, kinds, every = 'clock', ('analog',), 1        # the glass clock draws itself (mesmer-login clock)
 
     def value(self):
         faces = {}
