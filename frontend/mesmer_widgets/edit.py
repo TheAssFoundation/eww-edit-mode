@@ -1017,7 +1017,9 @@ class Editor:
         was = held.screen
         held.screen = target.number
         held.box, held.guides = held.drag.to(x, y, target.area(), self.kind(held.name), others)
-        if not self.layout.kind(self.layout.get(held.name)).glass:      # the glass clock is drawn from the layout file, on drop
+        if self.layout.kind(self.layout.get(held.name)).glass:
+            self.tell_clock(held.box, self.names[held.screen])      # the glass clock follows the pointer, as the frame does
+        else:
             self.session.place.box(self.spec_of(held, target))
         for one in self.screens:
             if one.number in (was, held.screen):
@@ -1037,6 +1039,7 @@ class Editor:
             self.changed()
         else:
             self.kept = None
+        self.tell_clock()
 
     def take_back(self):
         """Escape while dragging: as if it had not been touched."""
@@ -1066,8 +1069,19 @@ class Editor:
         self.layout.save()
         for problem in desk.apply(self.session.eww, self.session.place, self.layout, self.session.state, self.names):
             print(problem, file=sys.stderr, flush=True)
+        self.tell_clock()
         for screen in self.screens:
             screen.canvas.queue_draw()
+
+    def tell_clock(self, box=None, display=''):
+        """The glass clock (mesmer-login clock) listens on a socket in the runtime folder: a box while it is dragged,
+        and no box (reload its layout file) after any change. Nothing listening is no error."""
+        message = {'reload': True} if box is None else {'box': [round(part) for part in box], 'display': display}
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as line:
+                line.sendto(json.dumps(message).encode(), os.path.join(self.session.runtime, 'mesmerize-clock.sock'))
+        except OSError:
+            pass
 
     def leave(self):
         for screen in self.screens:

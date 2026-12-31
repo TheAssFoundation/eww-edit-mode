@@ -6,6 +6,7 @@ Pictures: glass-start, glass-edit (drag lines), glass-moved, glass-resized, glas
 import os
 import subprocess
 import sys
+import threading
 import time
 
 import scenario as s
@@ -33,7 +34,10 @@ def main():
     editor = s.edit()
     s.check('edit mode is on', s.run('status'), 'editing')
     s.shot('glass-edit')
-    s.drag('clock-1', 'move', 260, 160)
+    # a slow drag: a picture half way shows whether the glass clock follows the pointer while it is dragged
+    x, y, w, h = s.box('clock-1')
+    threading.Timer(0.6, s.shot, args=('glass-dragging',)).start()
+    s.do(f'at {x + 40} {y + h - 30}', 'down', f'glide {x + 40 + 260} {y + h - 30 + 160} 1.2', 'up')
     s.check('a drag moves the clock', s.box('clock-1')[:2], s.close_to(300, 200, by=3))
     s.shot('glass-moved')
     s.drag('clock-1', 'se', 120, 60)
