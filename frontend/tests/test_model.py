@@ -7,8 +7,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-from mesmerize_widgets import model
-from mesmerize_widgets.model import Catalog, Kind, Layout, Problem, Widget
+from mesmer_widgets import model
+from mesmer_widgets.model import Catalog, Kind, Layout, Problem, Widget
 
 AREA = (1920, 1080)
 
@@ -326,7 +326,7 @@ SETS = Kind('clock', 'Clock', '', (300, 140), (200, 100), 'both', True, settings
 
 class Shipped(unittest.TestCase):
     """The catalog that ships and the eww windows it names."""
-    FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'eww')
+    FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'widgets')
 
     def test_every_kind_has_a_window_and_every_setting_a_type_edit_mode_knows(self):
         shipped, windows = Catalog.load(os.path.join(self.FOLDER, 'catalog.json')), read(os.path.join(self.FOLDER, 'eww.yuck'))

@@ -215,7 +215,7 @@ def find_place(words):
     """Towns of that name, from the same service as the weather. Only what was typed is sent."""
     address = os.environ.get('MESMERIZE_PLACES_URL', 'https://geocoding-api.open-meteo.com/v1/search')
     try:
-        request = urllib.request.Request(address + '?' + urllib.parse.urlencode({'name': words, 'count': 6}), headers={'User-Agent': 'mesmerize-widgets'})
+        request = urllib.request.Request(address + '?' + urllib.parse.urlencode({'name': words, 'count': 6}), headers={'User-Agent': 'mesmer-widgets'})
         with urllib.request.urlopen(request, timeout=10) as answer:
             found = json.load(answer).get('results') or []
         return [(', '.join(filter(None, (one['name'], one.get('admin1'), one.get('country')))),
@@ -946,7 +946,7 @@ class Editor:
             line.connect(os.path.join(self.session.runtime, 'socket'))
             line.sendall(b'editing\n')
         except OSError:
-            print('mesmerize-widgets watch is not running; the widgets stay behind the windows.', file=sys.stderr, flush=True)
+            print('mesmer-widgets watch is not running; the widgets stay behind the windows.', file=sys.stderr, flush=True)
         return line
 
     def seats(self):

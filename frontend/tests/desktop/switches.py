@@ -18,7 +18,7 @@ def differ(one, two):
     return sum(abs(a - b) > 40 for a, b in zip(*raw))
 
 
-kinds = json.loads((Path(os.environ['M']) / 'widgets/eww/catalog.json').read_text())['widgets']
+kinds = json.loads((Path(os.environ['F']).parent / 'widgets/catalog.json').read_text())['widgets']
 s.run('move', 'clock-1', '40', '40')
 for name in list(s.layout()):
     s.run('remove', name)

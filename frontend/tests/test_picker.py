@@ -4,7 +4,7 @@ from unittest import mock
 
 from gi.repository import Gio
 
-from mesmerize_widgets import edit
+from mesmer_widgets import edit
 
 
 class PickerIcons(unittest.TestCase):

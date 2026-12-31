@@ -9,7 +9,7 @@ import scenario as s
 
 def said():
     """What the widget is told to show."""
-    feed = subprocess.Popen([f"{s.os.environ['MESMERIZE_WIDGETS_NATIVE']}/mesmerize-widgets-feed", 'sub', 'controls'], stdout=subprocess.PIPE, text=True)
+    feed = subprocess.Popen([f"{s.os.environ['MESMERIZE_WIDGETS_NATIVE']}/mesmer-widgets-feed", 'sub', 'controls'], stdout=subprocess.PIPE, text=True)
     line = feed.stdout.readline()
     feed.terminate()
     return s.json.loads(line)['output']

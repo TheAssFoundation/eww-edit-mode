@@ -12,14 +12,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent))
-from mesmerize_widgets.desk import Place  # noqa: E402
+from mesmer_widgets.desk import Place  # noqa: E402
 
 OUT, STAGE, W, H = Path(os.environ['OUT']), Path(os.environ['STAGE']), int(os.environ['W']), int(os.environ['H'])
 SCALE = float(os.environ.get('SCALE', '1'))
 FILE = Path(os.environ['XDG_CONFIG_HOME']) / 'mesmerize/widgets.json'
-PROGRAM = [sys.executable, '-I', str(HERE.parent.parent / 'mesmerize-widgets')]
+PROGRAM = [sys.executable, '-I', str(HERE.parent.parent / 'mesmer-widgets')]
 place = Place(os.environ['XDG_RUNTIME_DIR'] + '/mesmerize-widgets/place')
-LEAST = tuple(json.loads((HERE.parent.parent.parent / 'eww/catalog.json').read_text())['widgets']['clock']['min'])
+LEAST = tuple(json.loads((HERE.parent.parent.parent / 'widgets/catalog.json').read_text())['widgets']['clock']['min'])
 bad = []
 pointer = subprocess.Popen([sys.executable, str(HERE / 'ptr.py')], stdin=subprocess.PIPE, text=True, bufsize=1)
 SW, SH = W / SCALE, H / SCALE       # the screen in the pixels widgets are counted in
@@ -307,7 +307,7 @@ w = Gtk.Window(); w.get_style_context().add_provider(p := Gtk.CssProvider(), 900
     # nothing is left running for widgets that are gone
     def feeders():
         rows = subprocess.run(['ps', '-eo', 'args'], capture_output=True, text=True).stdout
-        return sorted(row.split(' sub ')[1] for row in rows.splitlines() if 'mesmerize-widgets-feed sub ' in row and 'sh -c' not in row)
+        return sorted(row.split(' sub ')[1] for row in rows.splitlines() if 'mesmer-widgets-feed sub ' in row and 'sh -c' not in row)
     for name in list(layout()):
         if not name.startswith('clock'):
             run('remove', name)

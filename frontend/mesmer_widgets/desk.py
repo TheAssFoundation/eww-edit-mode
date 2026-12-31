@@ -21,10 +21,10 @@ PATIENCE = 20       # seconds one eww command may take
 
 
 class Eww:
-    """The eww program, with one configuration folder."""
+    """The engine (eww, in engine/), with one configuration folder."""
 
     def __init__(self, config, program=None):
-        self.config, self.program = config, program or os.environ.get('EWW', 'eww')
+        self.config, self.program = config, program or os.environ.get('MESMER_ENGINE', 'mesmer-engine')
         self.ours = False       # started by this program, which starts it again itself when it ends
 
     def run(self, *arguments):
@@ -59,9 +59,9 @@ class Eww:
                 status = subprocess.run([self.program, '--config', self.config, *arguments], stdin=subprocess.DEVNULL,
                                         stdout=output, stderr=output, timeout=PATIENCE).returncode
             except FileNotFoundError:
-                raise Problem(f'eww is not installed: there is no program called {self.program}.') from None
+                raise Problem(f'The widgets\' engine is missing: there is no program {self.program}. `make` builds it.') from None
             except subprocess.TimeoutExpired:
-                return 124, f'eww did not answer within {PATIENCE} seconds'
+                return 124, f'the engine did not answer within {PATIENCE} seconds'
             output.seek(0)
             return status, output.read().decode(errors='replace').strip()
 
@@ -80,7 +80,7 @@ class Eww:
                 time.sleep(0.2)
         status, text = self.run('list-windows')
         if status:
-            raise Problem(f'eww could not read {self.config}:\n{text}')
+            raise Problem(f'the engine could not read {self.config}:\n{text}')
         return text.split()
 
 
@@ -145,7 +145,7 @@ def text():
 
 
 def runtime():
-    return os.path.join(os.environ.get('XDG_RUNTIME_DIR') or f'/tmp/mesmerize-widgets-{os.getuid()}', 'mesmerize-widgets')
+    return os.path.join(os.environ.get('XDG_RUNTIME_DIR') or f'/tmp/mesmerize-widgets-{os.getuid()}', 'mesmerize-widgets')     # the folder's name is older than the program's: a watch from before an update and this one must meet there
 
 
 def sizes():
@@ -255,7 +255,7 @@ def apply(eww, place, layout, state, names, force=False):
             status, text = eww.run(*arguments(what))
             if status:
                 applied.pop(what[0], None)
-                problems.append(f'eww could not show {what[0]}: {text}')
+                problems.append(f'the engine could not show {what[0]}: {text}')
             else:
                 applied[what[0]] = what
         here = {one[0] for one in wanted}

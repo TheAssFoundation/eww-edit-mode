@@ -4,11 +4,11 @@ system's. Prints what the content needs beside what the catalog says ("need"). O
 import json, os, signal, subprocess, sys, time  # noqa: E401
 from pathlib import Path
 
-M, OUT = Path(os.environ['M']), Path(os.environ['OUT'])
-sys.path.insert(0, str(M / 'widgets/frontend'))
-from mesmerize_widgets.desk import Place  # noqa: E402
+HERE, OUT = Path(__file__).resolve().parent, Path(os.environ['OUT'])
+sys.path.insert(0, str(HERE.parent.parent))
+from mesmer_widgets.desk import Place  # noqa: E402
 
-kinds = json.loads((M / 'widgets/eww/catalog.json').read_text())['widgets']
+kinds = json.loads((HERE.parent.parent.parent / 'widgets/catalog.json').read_text())['widgets']
 more = {'clock': [{'hours': '12', 'seconds': True, 'zone': 'America/Argentina/ComodRivadavia'}, {}], 'analog': [{'zone': 'Asia/Tokyo'}],
         'photo': [{'folder': '/nowhere/with/a/very/long/name/for/a/folder'}],
         'crates': [{'apps': ['com.system76.CosmicFiles.desktop', 'com.system76.CosmicTerm.desktop', 'com.system76.CosmicSettings.desktop', 'steam.desktop']}],
@@ -23,7 +23,7 @@ for kind, one in kinds.items():
         y, col = y + h + 10, max(col, w)
 file = Path(os.environ['XDG_CONFIG_HOME']) / 'mesmerize/widgets.json'
 file.write_text(json.dumps({'version': 1, 'widgets': out}))
-watch = subprocess.Popen([sys.executable, '-I', str(M / 'widgets/frontend/mesmerize-widgets'), 'watch'], stdout=open(OUT / 'watch.log', 'w'), stderr=subprocess.STDOUT)
+watch = subprocess.Popen([sys.executable, '-I', str(HERE.parent.parent / 'mesmer-widgets'), 'watch'], stdout=open(OUT / 'watch.log', 'w'), stderr=subprocess.STDOUT)
 time.sleep(9)
 place, bad = Place(os.environ['XDG_RUNTIME_DIR'] + '/mesmerize-widgets/place'), 0
 needs, sizes = place.needs(), place.sizes()

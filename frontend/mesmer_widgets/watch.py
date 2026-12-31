@@ -120,7 +120,7 @@ def start_eww(session):
     if os.path.exists(session.state):
         os.remove(session.state)
     env = {**os.environ, 'MESMERIZE_WIDGETS_SOCKET': os.path.join(session.runtime, 'socket'),
-           'MESMERIZE_WIDGETS_FEED': session.tool('mesmerize-widgets-feed')}
+           'MESMERIZE_WIDGETS_FEED': session.tool('mesmer-widgets-feed')}
     module = session.tool('libmesmerize-eww-place.so')
     if os.path.exists(module):
         env['MESMERIZE_EWW_PLACE'] = session.place.path
@@ -131,7 +131,7 @@ def start_eww(session):
     end = time.monotonic() + 20
     while session.eww.run('ping')[0]:
         if process.poll() is not None or time.monotonic() > end:
-            raise Problem('eww did not start; what it said is above.')
+            raise Problem('the engine did not start; what it said is above.')
         time.sleep(0.05)
     return process
 
@@ -169,7 +169,7 @@ def run(session):
     if display is None:
         raise Problem('There is no desktop to show widgets on (no Wayland display).')
     if not alone():
-        print('mesmerize-widgets is running already.', file=sys.stderr)
+        print('mesmer-widgets is running already.', file=sys.stderr)
         return 0
     server = Server(session)
     eww = start_eww(session)
@@ -218,7 +218,7 @@ def run(session):
         nonlocal status
         if number != eww.pid:
             return
-        print('eww has ended', file=sys.stderr, flush=True)
+        print('the engine has ended', file=sys.stderr, flush=True)
         status = 1
         loop.quit()
 
@@ -240,7 +240,7 @@ def run(session):
         faulthandler.dump_traceback_later(4 * BEAT, exit=True)
         silent = silent + 1 if session.eww.run('ping')[0] else 0
         if silent >= 4:
-            print('eww has stopped answering', file=sys.stderr, flush=True)
+            print('the engine has stopped answering', file=sys.stderr, flush=True)
             status = 1
             eww.kill()
             loop.quit()
@@ -250,11 +250,11 @@ def run(session):
             if probe is not None:
                 mute = 0 if probe.get('bytes') else mute + 1
                 if mute == 1:
-                    print(f'eww gave no state (GUI thread: {gui_trace(eww.pid)})', file=sys.stderr, flush=True)
+                    print(f'the engine gave no state (GUI thread: {gui_trace(eww.pid)})', file=sys.stderr, flush=True)
             probe = state_probe(session)
         if silent == 0 and mute == WEDGE:
             # the automatic restart is off (owner, 31 Dec: it made the widgets flash every 30 s); this line says it once
-            print(f'eww gave no state for {WEDGE * BEAT:g} s (GUI thread: {gui_trace(eww.pid)}): not restarting it',
+            print(f'the engine gave no state for {WEDGE * BEAT:g} s (GUI thread: {gui_trace(eww.pid)}): not restarting it',
                   file=sys.stderr, flush=True)
         return GLib.SOURCE_CONTINUE
 

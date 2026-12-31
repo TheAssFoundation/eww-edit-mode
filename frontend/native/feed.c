@@ -1,4 +1,4 @@
-/* mesmerize-widgets-feed WORD... : says the words to `mesmerize-widgets watch` and prints what comes back.
+/* mesmer-widgets-feed WORD... : says the words to `mesmer-widgets watch` and prints what comes back.
  *   sub NAME          one line of JSON now and at every change, until this ends (eww's deflisten)
  *   do ID WHAT ...    a button was pressed
  * One tiny program per running widget instead of a Python each. SPDX-License-Identifier: GPL-3.0-only */
@@ -22,7 +22,7 @@ int main(int n, char **word) {
     close(s); s = -1;
     nanosleep(&(struct timespec){0, 100000000}, NULL);
   }
-  if (s < 0) { fprintf(stderr, "mesmerize-widgets watch is not running\n"); return 1; }
+  if (s < 0) { fprintf(stderr, "mesmer-widgets watch is not running\n"); return 1; }
   char text[4096]; size_t have = 0;
   for (int i = 1; i < n; i++) {
     size_t l = strlen(word[i]);

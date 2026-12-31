@@ -1,6 +1,6 @@
 """What the widgets show, and what their buttons do.
 
-`mesmerize-widgets watch` runs this. eww asks for a feed by name through mesmerize-widgets-feed; a feed works from the
+`mesmer-widgets watch` runs this. eww asks for a feed by name through mesmer-widgets-feed; a feed works from the
 first widget that asks until the last one is gone, so a widget taken off the desktop costs nothing. Whatever can report
 a change by itself (the player, PipeWire, Flux, files) is listened to; only what cannot is looked at now and then.
 
@@ -39,7 +39,7 @@ CONFIG = Path(os.environ.get('XDG_CONFIG_HOME') or HOME / '.config')
 DATA = Path(os.environ.get('XDG_DATA_HOME') or HOME / '.local/share')
 PROPS = 'org.freedesktop.DBus.Properties'
 FLUX = ('io.github.franz_net.CosmicExtFlux1', '/io/github/franz_net/CosmicExtFlux')
-AGENT = {'User-Agent': 'mesmerize-widgets'}
+AGENT = {'User-Agent': 'mesmer-widgets'}
 
 
 def output(*command, timeout=5):
@@ -950,7 +950,7 @@ class Crates(Feed):
                 threading.Thread(target=self.added, args=(path,), daemon=True).start()
             return
         if what == 'menu':                                   # the Settings button: the crate window, one app's menu open if named
-            subprocess.run(['mesmerize-widgets', 'finish'], capture_output=True, timeout=20)   # edit mode would keep the focus
+            subprocess.run(['mesmer-widgets', 'finish'], capture_output=True, timeout=20)   # edit mode would keep the focus
             launch('crate-app', *(['--settings', rest[0]] if rest and rest[0] in {one['name'] for one in crate_apps()} else []))
             return
         boxed = {one['name']: one for one in crate_apps()}

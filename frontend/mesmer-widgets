@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+"""Desktop widgets: put them on the desktop, move them, edit them. See mesmer-widgets --help."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))     # the mesmer_widgets folder sits beside this file
+
+from mesmer_widgets.cli import main  # noqa: E402
+
+sys.exit(main())

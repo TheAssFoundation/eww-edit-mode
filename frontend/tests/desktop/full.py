@@ -3,14 +3,14 @@
 import json, os, signal, subprocess, sys, time  # noqa: E401
 from pathlib import Path
 
-M, OUT = Path(os.environ['M']), Path(os.environ['OUT'])
-sys.path.insert(0, str(M / 'widgets/frontend'))
-from mesmerize_widgets import desk, model  # noqa: E402
-from mesmerize_widgets.cli import Session  # noqa: E402
+HERE, OUT = Path(__file__).resolve().parent, Path(os.environ['OUT'])
+sys.path.insert(0, str(HERE.parent.parent))
+from mesmer_widgets import desk, model  # noqa: E402
+from mesmer_widgets.cli import Session  # noqa: E402
 
 W, H, PANEL, bad = int(os.environ['W']), int(os.environ['H']), 40, 0
 FACE = ('org.gnome.desktop.interface', 'text-scaling-factor')
-kinds = json.loads((M / 'widgets/eww/catalog.json').read_text())['widgets']
+kinds = json.loads((HERE.parent.parent.parent / 'widgets/catalog.json').read_text())['widgets']
 only = os.environ.get('ONLY', '').split() or list(kinds)
 file = Path(os.environ['XDG_CONFIG_HOME']) / 'mesmerize/widgets.json'
 sizes = []
@@ -39,7 +39,7 @@ def larger(factor):
 
 
 def look(name, area):
-    session = Session(str(M / 'widgets/eww'), str(file))
+    session = Session(str(HERE.parent.parent.parent / 'widgets'), str(file))
     layout, text = session.layout(), desk.text()
     real, needs = place.sizes(), place.needs()
     check(f'{name}: the room without the panel is known', desk.sizes() == [area], (desk.sizes(), area))
@@ -65,7 +65,7 @@ from gi.repository import Gtk, GtkLayerShell as L
 time.sleep(5)
 w = Gtk.Window(); L.init_for_window(w); L.set_exclusive_zone(w, {PANEL}); w.set_size_request(-1, {PANEL}); w.add(Gtk.Label(label='panel'))
 [L.set_anchor(w, e, True) for e in (L.Edge.TOP, L.Edge.LEFT, L.Edge.RIGHT)]; w.show_all(); Gtk.main()"""])
-watch = subprocess.Popen([sys.executable, '-I', str(M / 'widgets/frontend/mesmerize-widgets'), 'watch'], stdout=open(OUT / 'watch.log', 'w'), stderr=subprocess.STDOUT,
+watch = subprocess.Popen([sys.executable, '-I', str(HERE.parent.parent / 'mesmer-widgets'), 'watch'], stdout=open(OUT / 'watch.log', 'w'), stderr=subprocess.STDOUT,
                          env={key: value for key, value in os.environ.items() if key != 'MESMERIZE_WIDGETS_TEXT'})
 time.sleep(9)
 place = desk.Place(desk.runtime() + '/place')
@@ -87,11 +87,11 @@ for factor in os.environ.get('SCALES', '3').split():
         moved = subprocess.run(grab, capture_output=True).stdout
         changed = [sum(abs(m - n) > 60 for m, n in zip(still[0], then)) for then in (still[1], moved)]
         check(f'text x{factor}: the wheel brings up the rest of {one}', changed[1] > 20 * max(changed[0], 50), changed)
-editor = subprocess.Popen([sys.executable, '-I', str(M / 'widgets/frontend/mesmerize-widgets'), 'edit'])
+editor = subprocess.Popen([sys.executable, '-I', str(HERE.parent.parent / 'mesmer-widgets'), 'edit'])
 time.sleep(3)
 shot('edit')
 check('edit mode moves nothing by itself', place.sizes() == {one: box[2:] for one, box in boxes.items()} and file.read_bytes() == saved)
-subprocess.run([sys.executable, '-I', str(M / 'widgets/frontend/mesmerize-widgets'), 'finish'])
+subprocess.run([sys.executable, '-I', str(HERE.parent.parent / 'mesmer-widgets'), 'finish'])
 editor.wait(10)
 larger(1)
 time.sleep(3)

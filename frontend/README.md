@@ -1,14 +1,14 @@
-# mesmerize-widgets: the desktop widgets' front end
+# mesmer-widgets: the desktop widgets' front end
 
 Keeps which widgets are on the desktop, where, how large and set up how; feeds them; and has an edit mode to change all that with the
-mouse. It drives a stock eww 0.6.0. Based on a first version from 26 December 2026.
+mouse. The widgets are drawn by the engine, eww 0.6.0 in `../engine`; "eww" below means that. Based on a first version from 26 December 2026.
 
 ```
-mesmerize-widgets edit | finish | status     edit mode
-mesmerize-widgets watch                      start eww, show the widgets, feed them (the session's service)
-mesmerize-widgets list                       what is on the desktop, and what can be added
-mesmerize-widgets protected                  status 0 when Mesmerize's process protection looks after `watch`
-mesmerize-widgets add KIND | move NAME X Y | resize NAME W H | remove NAME | set NAME [KEY VALUE] | reset
+mesmer-widgets edit | finish | status     edit mode
+mesmer-widgets watch                      start the engine, show the widgets, feed them (the session's service)
+mesmer-widgets list                       what is on the desktop, and what can be added
+mesmer-widgets protected                  status 0 when Mesmerize's process protection looks after `watch`
+mesmer-widgets add KIND | move NAME X Y | resize NAME W H | remove NAME | set NAME [KEY VALUE] | reset
 ```
 
 | Piece | |
@@ -25,7 +25,7 @@ The layout is `~/.config/mesmerize/widgets.json`, written only once something is
 name of its screen. A widget taken off stops everything that ran for it.
 
 **Why a module inside eww.** eww sets a window's place once. Opening it anew elsewhere works and is what happens without the module, but it
-blinks, and it cannot follow a pointer. The module sets the same margins and size from inside; eww's own code is untouched.
+blinks, and it cannot follow a pointer. The module sets the same margins and size from inside; the engine needs no change for it.
 
 **Text can always be read.** The smallest text in a widget is never smaller than the system's own (its font size and scaling factor, followed
 while it runs). So a widget can be made as small as its text allows and no smaller; when the system's text is made larger, widgets that are
@@ -66,11 +66,12 @@ tests/desktop/bench.sh OUT tests/desktop/run.sh switches           # every switc
 LONG=1 tests/desktop/bench.sh OUT tests/desktop/needs.sh           # least sizes with the longest words (MESMERIZE_WIDGETS_TEXT=28 W=3840 H=2160: large text; LONG=W|cjk|emoji|arabic|zalgo: walls of those)
 tests/desktop/bench.sh OUT tests/desktop/text.sh                   # the system's text made larger and back while they run
 tests/desktop/bench.sh OUT tests/desktop/full.sh                   # every widget, text up to 3x, a late panel, the wheel (SCALES="1.5 3" ONLY="clock ...")
-tests/desktop/bench.sh OUT tests/desktop/protect.sh                # killed, frozen, eww frozen, eww killed
+tests/desktop/bench.sh OUT tests/desktop/protect.sh                # killed, frozen, engine frozen, engine killed
 SESSION=... FAKE=... tests/desktop/bench.sh OUT tests/desktop/session.sh   # under Mesmerize's process protection (cosmic-session's test build)
 dbus-run-session -- python3 tests/desktop/screens.py OUT           # two screens, and screens switched off and on (headless Sway)
 ```
 
-`bench.sh` needs the invisible desktop under `dist-local/tools/headless` and `MW`, the folder with the two native parts.
+`bench.sh` needs `MESMERIZE_REPO`, a checkout of Mesmerize with the invisible desktop under `dist-local/tools/headless`; `MW` is the folder with
+the engine and the native parts (default: `native/build`, where `make` puts them).
 
 Written with the help of an AI (Claude).

@@ -3,7 +3,7 @@
 # from dist-local/app-theme/bench.sh. MW: the folder with the native parts. env: COMP, MODE=dark|light, W, H, WAIT (seconds before the picture), CONF (folder laid
 # over ~/.config of the test), PRE (folder first in PATH), WALL (picture), STEP (shell command run before the picture)
 set -u
-D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd); M=$(readlink -f "$D/../../../..")
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd); F=$(readlink -f "$D/../.."); M=${MESMERIZE_REPO:?a checkout of Mesmerize, with its dist-local/tools/headless}; MW=${MW:-$F/native/build}
 COMP=${COMP:-/usr/lib/cosmic-hdr/cosmic-comp} W=${W:-1280} H=${H:-720} XN=${XN:-187} MODE=${MODE:-dark} WAIT=${WAIT:-4}
 OUT=$1; shift; mkdir -p "$OUT"; OUT=$(readlink -f "$OUT"); real=$HOME
 S=$(mktemp -d ${SDIR:-/dev/shm}/mz-bench.XXXXXX); pids=()
@@ -26,7 +26,7 @@ R=$M/dist-local/tools/headless; WR=$(find $R/pkg/wlr-randr -name wlr-randr -type
 XDG_RUNTIME_DIR=$S/hostrun WAYLAND_DISPLAY=$(cat "$S/host") LD_LIBRARY_PATH=$R/root/usr/lib "$WR" --output HEADLESS-1 --custom-mode ${W}x$H; sleep 0.3
 XDG_RUNTIME_DIR=$S/hostrun WAYLAND_DISPLAY=$(cat "$S/host") Xwayland ":$XN" -geometry "${W}x$H" -noreset > /dev/null 2>&1 & pids+=($!)
 for _ in {1..60}; do [ -S "/tmp/.X11-unix/X$XN" ] && break; sleep 0.1; done
-export S D M REAL=${REAL:-} HOME=$S/home XDG_CONFIG_HOME=$S/home/.config XDG_DATA_HOME=$S/home/.local/share XDG_STATE_HOME=$S/home/.local/state XDG_CACHE_HOME=$S/home/.cache XDG_RUNTIME_DIR=$S/run
+export S D M F MW REAL=${REAL:-} HOME=$S/home XDG_CONFIG_HOME=$S/home/.config XDG_DATA_HOME=$S/home/.local/share XDG_STATE_HOME=$S/home/.local/state XDG_CACHE_HOME=$S/home/.cache XDG_RUNTIME_DIR=$S/run
 export XDG_CURRENT_DESKTOP=COSMIC XDG_SESSION_TYPE=wayland DCONF_PROFILE=/usr/share/dconf/profile/cosmic GTK_A11Y=none NO_AT_BRIDGE=1 MODE COMP W H XN OUT WAIT QT_QPA_PLATFORM="wayland;xcb" QT_QPA_PLATFORMTHEME=qt5ct
 export LD_LIBRARY_PATH=$M/upstream/libdisplay-info-0.3-prefix/lib
 [ -n "${PRE:-}" ] && export PATH=$PRE:$PATH

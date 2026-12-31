@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
-from mesmerize_widgets import cli, edit  # noqa: E402
+from mesmer_widgets import cli, edit  # noqa: E402
 from gi.repository import GLib, Gtk, GtkLayerShell as Layer  # noqa: E402
 
 

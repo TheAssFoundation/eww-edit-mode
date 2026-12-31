@@ -8,9 +8,9 @@ StartLimitBurst=10
 
 [Service]
 # On Mesmerize the session starts and protects the widgets itself (Settings, Process protection): then this does nothing.
-ExecCondition=/bin/sh -c '! /usr/bin/mesmerize-widgets protected'
+ExecCondition=/bin/sh -c '! /usr/bin/mesmer-widgets protected'
 # starts eww and feeds it; ends when either does, and starts both again
-ExecStart=/usr/bin/mesmerize-widgets watch
+ExecStart=/usr/bin/mesmer-widgets watch
 Restart=always
 RestartSec=2
 ManagedOOMPreference=omit

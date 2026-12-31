@@ -1,8 +1,8 @@
-/* A GTK module for eww: moves and resizes its windows while they are on the screen.
+/* A GTK module for the engine (eww, in engine/): moves and resizes its windows while they are on the screen.
  *
  * eww sets a window's place and size once, when it opens it. Moving one means opening it anew, which blinks. This small
  * module is loaded into eww by GTK itself (GTK_MODULES), listens on a datagram socket only this user can reach, and sets
- * the same two things eww does: the layer-shell margins and the window's size. eww itself is the stock one.
+ * the same two things eww does: the layer-shell margins and the window's size. The engine needs no change for it.
  *
  * A window is known by the style class "id-NAME" of its first widget. One command per datagram:
  *   box NAME SCREEN CORNER X Y W H FONT [WHOLE_W WHOLE_H]   corner: tl tr bl br; FONT in hundredths of a pixel: all sizes

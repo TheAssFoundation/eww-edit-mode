@@ -1,4 +1,4 @@
-; Mesmerize's desktop widgets. `mesmerize-widgets` opens these windows, puts them where the layout file says and feeds
+; Mesmerize's desktop widgets. `mesmer-widgets` opens these windows, puts them where the layout file says and feeds
 ; them; there are no places here (the geometry is only what eww insists on). Every size is in em (eww.scss), so that a
 ; widget dragged larger grows with everything in it. The glass behind them is the compositor's.
 

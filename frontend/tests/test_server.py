@@ -10,7 +10,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-from mesmerize_widgets import feeds
+from mesmer_widgets import feeds
 
 
 class Conn:

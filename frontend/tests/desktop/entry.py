@@ -3,8 +3,8 @@
 import scenario as s
 import os, signal, subprocess, time  # noqa: E401
 
-s.PROGRAM[:] = [os.environ['PKG'] + '/usr/bin/mesmerize-widgets']
-os.environ['MESMERIZE_WIDGETS_NATIVE'] = os.environ['PKG'] + '/usr/lib/mesmerize-widgets'
+s.PROGRAM[:] = [os.environ['PKG'] + '/usr/bin/mesmer-widgets']
+os.environ['MESMERIZE_WIDGETS_NATIVE'] = os.environ['PKG'] + '/usr/lib/mesmer-widgets'
 os.environ['MESMERIZE_WIDGETS_CONFIG'] = os.environ['PKG'] + '/usr/share/mesmerize/widgets'
 desktop = subprocess.Popen([os.environ['PKG'] + '/usr/bin/cosmic-files-applet'], stdout=open(s.OUT / 'applet.log', 'w'), stderr=subprocess.STDOUT)
 time.sleep(3)

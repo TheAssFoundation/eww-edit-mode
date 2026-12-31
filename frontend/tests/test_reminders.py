@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-from mesmerize_widgets import reminders  # noqa: E402
+from mesmer_widgets import reminders  # noqa: E402
 
 
 class Reminders(unittest.TestCase):
@@ -80,7 +80,7 @@ class CalendarFeed(unittest.TestCase):
     def setUp(self):
         from unittest import mock
         from test_feeds import Server
-        from mesmerize_widgets import feeds
+        from mesmer_widgets import feeds
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.file = os.path.join(folder.name, 'reminders.json')

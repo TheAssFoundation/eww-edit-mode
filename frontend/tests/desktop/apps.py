@@ -17,7 +17,7 @@ for old in s.OUT.glob('started-*'):
 
 def said():
     """[(id, name)] the widget is told to show."""
-    feed = subprocess.Popen([f"{os.environ['MESMERIZE_WIDGETS_NATIVE']}/mesmerize-widgets-feed", 'sub', 'crates'], stdout=subprocess.PIPE, text=True)
+    feed = subprocess.Popen([f"{os.environ['MESMERIZE_WIDGETS_NATIVE']}/mesmer-widgets-feed", 'sub', 'crates'], stdout=subprocess.PIPE, text=True)
     line = feed.stdout.readline()
     feed.terminate()
     return [one['id'] for one in s.json.loads(line).get('crates-1', [])]

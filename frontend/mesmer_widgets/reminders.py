@@ -81,7 +81,7 @@ def remove(identifier, file=None):
             entries.remove(entry)
             save(entries, file)
             return entry
-    raise Problem(f'There is no reminder with the id {identifier}. `mesmerize-widgets remind list` shows them.')
+    raise Problem(f'There is no reminder with the id {identifier}. `mesmer-widgets remind list` shows them.')
 
 
 def days(entries, year, month):

@@ -39,7 +39,7 @@ def measure(what, seconds=40):
 
 
 measure('the four widgets one starts with')
-kinds = json.loads((Path(os.environ['M']) / 'widgets/eww/catalog.json').read_text())['widgets']
+kinds = json.loads((Path(os.environ['F']).parent / 'widgets/catalog.json').read_text())['widgets']
 for kind in kinds:
     if not any(one.startswith(kind + '-') for one in s.layout() or ['clock-', 'calendar-', 'weather-', 'controls-']):
         s.run('add', kind)

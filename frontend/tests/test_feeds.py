@@ -15,10 +15,10 @@ def flat(rows):
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-from mesmerize_widgets import feeds
-from mesmerize_widgets.model import Catalog, Layout, Widget
+from mesmer_widgets import feeds
+from mesmer_widgets.model import Catalog, Layout, Widget
 
-SHIPPED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'eww', 'catalog.json')
+SHIPPED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'widgets', 'catalog.json')
 
 
 class Server:
@@ -40,7 +40,7 @@ class Feeds(unittest.TestCase):
         self.folder = folder.name
 
     def test_a_label_for_a_sound_output(self):
-        from mesmerize_widgets import controls
+        from mesmer_widgets import controls
         said = '  * node.description = "Navi 48 HDMI/DP Audio Controller"\n    node.name = "hdmi"\n    device.profile.name = "x"\n'
         with mock.patch.object(controls, 'output', lambda *command, **_: said if 'inspect' in command else 'Volume: 0.40'):
             def shown(labels):
@@ -126,7 +126,7 @@ class Feeds(unittest.TestCase):
         with mock.patch.object(feeds, 'crate_apps', lambda: boxed), mock.patch.object(feeds, 'launch') as launch, \
                 mock.patch.object(feeds.subprocess, 'run') as run:
             feeds.Crates(Server(self.folder, 'crates')).do('crates-1', 'menu')
-            self.assertEqual(run.call_args.args[0], ['mesmerize-widgets', 'finish'])
+            self.assertEqual(run.call_args.args[0], ['mesmer-widgets', 'finish'])
             feeds.Crates(Server(self.folder, 'crates')).do('crates-1', 'menu', 'a')
             feeds.Crates(Server(self.folder, 'crates')).do('crates-1', 'menu', 'not-a-crate-app')
         self.assertEqual([call.args for call in launch.call_args_list],

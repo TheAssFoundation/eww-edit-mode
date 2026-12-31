@@ -1,14 +1,14 @@
-.TH MESMERIZE\-WIDGETS 1 "2026-12-30" "Mesmerize" "User Commands"
+.TH MESMER\-WIDGETS 1 "2026-12-30" "Mesmerize" "User Commands"
 .SH NAME
-mesmerize\-widgets \- desktop widgets drawn by eww: put them on the desktop, move, resize and edit them
+mesmer\-widgets \- desktop widgets: put them on the desktop, move, resize and edit them
 .SH SYNOPSIS
-.B mesmerize\-widgets
+.B mesmer\-widgets
 [\fB\-\-config\fR \fIFOLDER\fR] [\fB\-\-layout\fR \fIFILE\fR] \fICOMMAND\fR [\fIARGS\fR]
 .br
-.B mesmerize\-widgets remind
+.B mesmer\-widgets remind
 \fIadd DATE TEXT\fR [\fB\-\-time\fR \fIHH:MM\fR] | \fIlist\fR | \fIremove ID\fR
 .SH DESCRIPTION
-The widgets are eww windows. Which of them are shown, and where, is kept in the layout file.
+The engine that draws them is eww, by ElKowar and contributors (MIT). Which of them are shown, and where, is kept in the layout file.
 .SH COMMANDS
 .TP
 .B edit
@@ -53,7 +53,7 @@ Show a widget's settings, or change one.
 .B reset
 Back to the desktop the catalog starts with.
 .SH REMINDERS
-.B mesmerize\-widgets remind
+.B mesmer\-widgets remind
 keeps reminders for the desktop calendar, in
 .IR ~/.config/mesmerize/reminders.json .
 A timed reminder shows one notification when its time comes. No widget needs to run for this.
@@ -70,7 +70,7 @@ Remove one reminder by its id.
 .SH OPTIONS
 .TP
 .BI \-\-config " FOLDER"
-The eww configuration with the widgets. Default:
+The engine's configuration with the widgets. Default:
 .B $MESMERIZE_WIDGETS_CONFIG
 or the installed widgets.
 .TP

@@ -1,9 +1,9 @@
-"""The panel's size cap (mesmerize_widgets/panel.py). Temporary files only: nothing of the owner's panel is read or written."""
+"""The panel's size cap (mesmer_widgets/panel.py). Temporary files only: nothing of the owner's panel is read or written."""
 import os
 import tempfile
 import unittest
 
-from mesmerize_widgets import panel
+from mesmer_widgets import panel
 
 
 class Cap(unittest.TestCase):

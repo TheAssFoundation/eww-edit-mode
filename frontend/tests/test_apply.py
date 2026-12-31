@@ -7,8 +7,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
-from mesmerize_widgets import desk
-from mesmerize_widgets.model import Catalog, Kind, Layout, Widget
+from mesmer_widgets import desk
+from mesmer_widgets.model import Catalog, Kind, Layout, Widget
 
 CLOCK = ('clock-1', 'clock', 0, 'top right', 40, 40, 300, 140, 1600)
 NOTES = ('notes-1', 'notes', 1, 'bottom left', 0, 96, 200, 200, 1600)

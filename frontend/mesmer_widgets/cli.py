@@ -1,4 +1,4 @@
-"""The mesmerize-widgets command."""
+"""The mesmer-widgets command."""
 import argparse
 import fcntl
 import json
@@ -9,20 +9,20 @@ import sys
 from . import desk
 from .model import Catalog, Layout, Problem
 
-ABOUT = """Desktop widgets drawn by eww: which ones are on the desktop, where, and how large.
+ABOUT = """Desktop widgets: which ones are on the desktop, where, and how large.
 
-  mesmerize-widgets edit      edit mode: drag widgets, resize them, add and remove them, change their settings
-  mesmerize-widgets finish    end edit mode
-  mesmerize-widgets status    "editing" or "not editing"
-  mesmerize-widgets apply     show the desktop as the layout file describes it
-  mesmerize-widgets watch     start eww, show them and feed them, for as long as the session lasts (its service)
-  mesmerize-widgets list      what is on the desktop and what can be added
+  mesmer-widgets edit      edit mode: drag widgets, resize them, add and remove them, change their settings
+  mesmer-widgets finish    end edit mode
+  mesmer-widgets status    "editing" or "not editing"
+  mesmer-widgets apply     show the desktop as the layout file describes it
+  mesmer-widgets watch     start the engine, show them and feed them, for as long as the session lasts (its service)
+  mesmer-widgets list      what is on the desktop and what can be added
 
-The widgets are eww windows in the folder --config names. Which of them are shown is kept in the layout file."""
+The engine is eww (ElKowar and contributors, MIT); the widgets are its windows, in the folder --config names. Which of them are shown is kept in the layout file."""
 
 
 # beside this program when it is run from its source
-SOURCE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'eww')
+SOURCE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'widgets')
 
 
 class Session:
@@ -34,16 +34,16 @@ class Session:
         self.runtime = desk.runtime()
         self.state = os.path.join(self.runtime, 'applied.json')
         if not os.path.isdir(self.config):
-            raise Problem(f'There is no folder {self.config}. Say where the eww widgets are with --config, or set '
+            raise Problem(f'There is no folder {self.config}. Say where the widgets are with --config, or set '
                           'MESMERIZE_WIDGETS_CONFIG.')
-        self.eww = desk.Eww(self.config)
+        self.eww = desk.Eww(self.config, os.environ.get('MESMER_ENGINE') or self.tool('mesmer-engine'))
         self.place = desk.Place(os.path.join(self.runtime, 'place'))
 
     @staticmethod
     def tool(name):
-        """One of the two small native parts: beside this program when it is run from its source, else installed."""
+        """The engine or one of the two small native parts: beside this program when it is run from its source, else installed."""
         own = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'native', 'build')
-        folder = os.environ.get('MESMERIZE_WIDGETS_NATIVE') or (own if os.path.isdir(own) else '/usr/lib/mesmerize-widgets')
+        folder = os.environ.get('MESMERIZE_WIDGETS_NATIVE') or (own if os.path.isdir(own) else '/usr/lib/mesmer-widgets')
         return os.path.join(folder, name)
 
     def catalog(self):
@@ -193,9 +193,9 @@ def _edit(session, options):
 
 
 def remind(arguments):
-    """mesmerize-widgets remind add | list | remove: reminders for the desktop calendar. No widgets need to run for it."""
+    """mesmer-widgets remind add | list | remove: reminders for the desktop calendar. No widgets need to run for it."""
     from . import reminders
-    parser = argparse.ArgumentParser(prog='mesmerize-widgets remind', description='Reminders on the desktop calendar.')
+    parser = argparse.ArgumentParser(prog='mesmer-widgets remind', description='Reminders on the desktop calendar.')
     actions = parser.add_subparsers(dest='action', required=True, metavar='ACTION')
     add = actions.add_parser('add', help='a reminder for a day, e.g. add 2027-01-15 "text" --time 09:30')
     add.add_argument('date', help='the day, YYYY-MM-DD')
@@ -228,12 +228,12 @@ def main(arguments=None):
     if arguments[:1] == ['remind']:
         return remind(arguments[1:])
     home = os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser('~/.config')
-    parser = argparse.ArgumentParser(prog='mesmerize-widgets', description=ABOUT,
+    parser = argparse.ArgumentParser(prog='mesmer-widgets', description=ABOUT,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--config', metavar='FOLDER',
                         default=os.environ.get('MESMERIZE_WIDGETS_CONFIG')
                         or (SOURCE if os.path.isdir(SOURCE) else '/usr/share/mesmerize/widgets'),
-                        help='the eww configuration with the widgets (default: %(default)s)')
+                        help='the engine\'s configuration with the widgets (default: %(default)s)')
     parser.add_argument('--layout', metavar='FILE',
                         default=os.environ.get('MESMERIZE_WIDGETS_LAYOUT')
                         or os.path.join(home, 'mesmerize', 'widgets.json'),

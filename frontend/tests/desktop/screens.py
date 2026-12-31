@@ -120,7 +120,7 @@ def main():
     def move(x, y):
         play(f'm {round(x)} {round(y)} {1920 + 1280} 1080')
 
-    program = [sys.executable, '-I', str(HERE.parent.parent / 'mesmerize-widgets')]
+    program = [sys.executable, '-I', str(HERE.parent.parent / 'mesmer-widgets')]
     log = open(OUT / 'watch.log', 'w')
     start(*program, 'watch', stdout=log, stderr=log)
     check('four widgets, all on one screen', until(lambda: sorted(cards().values()) == [0, 4]))
