@@ -18,3 +18,8 @@
 - Tests: 110 frontend unit tests pass; mesmer-login 11 tests pass; nested `tests/desktop/run.sh glass` 7 of 7. A slow drag shows the clock with the same offset from the pointer half way (`dist-local/glass37/glass-dragging.png`). Not yet seen on the owner's desktop; the feel of the drag is judged by the owner, not measured.
 - Not done: installed (the desktop 1.67 still runs the old clock). An install would also take the owner's 5 unpushed local Mesmerize commits (3293b17c3, 1ff66b6d4 among them), so it waits for the owner's word.
 - Next: owner checks the drag on the desktop; then install (desktop-local + pkexec) after deciding about the owner's unpushed commits.
+
+## 2026-12-31 17:05 EST · Finished: installed and checked
+- Installed as desktop 1.68 (mesmer-widgets 0.8.0-3, pinned to 8cbc31f). Checked on the desktop: all 10 Python files and the catalog match this repo; the engine is the same commit built elsewhere.
+- Owner tried the clock drag and the settings on the desktop: working.
+- `make` and `make test` pass (110 tests). Nothing uncommitted.
